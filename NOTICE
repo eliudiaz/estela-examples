@@ -1,0 +1,22 @@
+ESTELA examples
+===============
+
+The source code, tests, documentation and diagrams in this repository are
+licensed under the MIT License (see LICENSE).
+
+`@estela/nest` (ESTELA) is commercial software of D&DD Technologies.
+Copyright (c) D&DD Technologies. All rights reserved.
+Use of ESTELA is subject to a commercial license and requires a license key
+for production use.
+
+Install the runtime from the GitHub Release tarball:
+
+  https://github.com/dyddtechnologies/estela-rt/releases/download/v0.25.0/estela-nest-0.25.0.tgz
+
+These examples pin `@estela/nest` 0.25.0, the latest release at the time they
+were written. The public README of estela-rt still mentioned 0.18.0; the
+examples follow the live release and the types shipped in the 0.25.0 tarball.
+
+Runtime note: the 0.25.0 package does not enforce a license key at boot or in
+tests. Production deployments still require a commercial license and key from
+D&DD Technologies.

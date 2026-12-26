@@ -1,0 +1,12 @@
+{
+  "name": "@estela-examples/order-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Order pipeline: direct, queue and pubsub channels with the ESTELA flow DSL.",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "jest --config jest.config.cjs --runInBand"
+  }
+}

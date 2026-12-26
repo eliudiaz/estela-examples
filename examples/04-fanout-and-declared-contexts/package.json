@@ -1,0 +1,12 @@
+{
+  "name": "@estela-examples/fanout-contexts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fan-out, jump-to orchestration and declared AsyncLocalStorage contexts.",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "jest --config jest.config.cjs --runInBand"
+  }
+}
