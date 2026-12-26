@@ -4,6 +4,28 @@ Runnable NestJS 11 applications that show how a service uses **ESTELA** (`@estel
 
 The flow talks to channels, not to classes. Each example is a complete Nest module with its own README, flow definitions, activators and tests against `@estela/nest/testing`.
 
+## What is ESTELA?
+
+**ESTELA** (`@estela/nest`) is an **Enterprise Integration Patterns (EIP) runtime for NestJS**, built by [D&DD Technologies](https://www.dyddtech.com). It brings proven Spring Integration semantics natively to Node.js and TypeScript so teams can build complex, observable message-driven backends without turning NestJS services into tangled chains of direct provider calls.
+
+> **Why "Estela"?** *Estela* (Spanish for *"trail"*, the wake a comet leaves behind) reflects the runtime's core guarantee: every message that moves through your system leaves a complete trail — a `traceId`, `spanId`, correlation/causation headers, and a hop-by-hop history.
+
+### The problem it solves
+
+As NestJS backends grow, HTTP controllers, domain services, queues, retries, and third-party adapters quickly become tightly coupled. Changing a workflow means editing business classes, and tracing a request across async boundaries becomes guesswork.
+
+ESTELA separates **integration orchestration** from **business logic**: **flows talk to named channels, not directly to classes.**
+
+### Core capabilities
+
+- **4 EIP channel types:** `direct`, `queue`, `pubsub`, and `fanout` in-memory channels, with external brokers plugged in cleanly as ports.
+- **Fluent Flow DSL:** Compose pipelines with `filter → transform → wireTap → fanoutTo → jumpTo → publish → route → to → reply` and race-free request/reply timeouts.
+- **Inbound & outbound adapters:** Declare REST, gRPC, RabbitMQ, and GraphQL entrypoints on NestJS controllers, plus per-message outbound gRPC routing with keyed bulkheads and deadlines.
+- **Built-in resilience & compliance:** Scoped idempotency (`flow:*` / `activator:*`), distributed sagas with compensation and state transitions, automatic privacy redaction so PAN/PII never leaks to logs or ledgers, and declared `AsyncLocalStorage` contexts restored across async hops.
+- **Live observability & deterministic testing:** Inspect live flow topology at `GET /integration/graph` (JSON & Mermaid) and test pipelines cleanly with `@estela/nest/testing` (`captureTrail`, `expectNoLeak`, `bindFlow`, `waitFor`).
+
+Explore the runtime repository at [dyddtechnologies/estela-rt](https://github.com/dyddtechnologies/estela-rt) or learn more at [dyddtech.com](https://www.dyddtech.com).
+
 ![ESTELA EIP architecture](docs/diagrams/estela-eip-architecture.svg)
 
 ## License
